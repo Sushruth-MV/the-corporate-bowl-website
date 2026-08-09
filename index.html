@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/jpeg" href="/logo.jpeg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Corporate Bowl | Premium Corporate Catering</title>
+    <meta name="description" content="Managed cafeterias, live event counters, and premium corporate gifting — hygienic, professionally run food services for modern workplaces." />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,400..600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <!--
+      Netlify Forms detection copy.
+      Netlify scans the deployed static HTML at build time to register
+      forms — it can't see the React-rendered version. This hidden,
+      unused duplicate just needs to exist with matching field names so
+      Netlify knows to collect submissions from the real form in
+      src/components/sections/Contact.tsx. Do not remove.
+    -->
+    <form name="enquiry" data-netlify="true" netlify-honeypot="company-website" hidden>
+      <input type="text" name="name" />
+      <input type="tel" name="phone" />
+      <input type="text" name="company" />
+      <select name="employees"><option value="" /></select>
+      <select name="service"><option value="" /></select>
+      <textarea name="notes"></textarea>
+      <input type="text" name="company-website" />
+    </form>
+
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+/**
+ * Design tokens for The Corporate Bowl
+ * -------------------------------------
+ * Palette pulled directly from the client's logo (olive badge ring,
+ * cream stamp face, charcoal illustration, terracotta-orange noodle accent)
+ * rather than a generic AI default palette.
+ */
+@theme {
+  --font-display: "Fraunces", "Georgia", serif;
+  --font-body: "Inter", "Helvetica Neue", sans-serif;
+  --font-mono: "JetBrains Mono", "Courier New", monospace;
+
+  --color-cream: #F6F1E4;
+  --color-cream-dark: #EDE5D0;
+  --color-olive: #6E7C3F;
+  --color-olive-dark: #4E5A2A;
+  --color-olive-light: #A9B579;
+  --color-charcoal: #211E17;
+  --color-charcoal-soft: #3A362B;
+  --color-clay: #D97A3F;
+  --color-clay-dark: #B4602D;
+  --color-clay-light: #F0A874;
+  --color-cream-50: #FCFAF4;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-charcoal);
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+
+  /* Respect reduced-motion preference */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  /* Visible keyboard focus */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--color-clay);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  /* Dotted "stamp perforation" rule — echoes the logo's dotted ring.
+     Used sparingly as the page's signature structural device. */
+  .stamp-rule {
+    border-top: 2px dotted var(--color-olive);
+    opacity: 0.5;
+  }
+
+  /* Fine grain texture — gives flat color fields a tactile, premium
+     surface instead of a sterile flat fill. Applied as a background
+     layer, never on its own. */
+  .bg-grain {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+    background-size: 120px 120px;
+  }
+
+  /* Soft blurred color-glow blob — the site's stand-in for photography
+     until real event photos arrive. Positioned absolutely by callers. */
+  .glow-blob {
+    filter: blur(64px);
+    pointer-events: none;
+  }
+
+  /* Hand-drawn line-art tile — fork & knife, gift box, leaf — the site's
+     own catering/gifting motif, tiled faintly as section texture instead
+     of stock photography. Single-color so it always matches the palette
+     exactly (unlike a photo or video asset). Opacity set by caller. */
+  .bg-scatter {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cg fill='none' stroke='%234E5A2A' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='24' y1='14' x2='24' y2='54'/%3E%3Cline x1='19' y1='14' x2='19' y2='26'/%3E%3Cline x1='24' y1='14' x2='24' y2='26'/%3E%3Cline x1='29' y1='14' x2='29' y2='26'/%3E%3Cpath d='M46 14c-3 6-3 12 0 18v22'/%3E%3Crect x='168' y='150' width='34' height='28' rx='2'/%3E%3Cline x1='185' y1='150' x2='185' y2='178'/%3E%3Cpath d='M177 150c0-9 16-9 16 0'/%3E%3Cpath d='M108 96c-22 0-34 20-24 40 22 0 34-20 24-40z'/%3E%3Cline x1='108' y1='96' x2='94' y2='134'/%3E%3Ccircle cx='150' cy='40' r='2'/%3E%3Ccircle cx='30' cy='140' r='2'/%3E%3Ccircle cx='190' cy='90' r='2'/%3E%3Ccircle cx='70' cy='30' r='2'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 220px 220px;
+  }
+
+  /* Gentle continuous float — used on decorative icons so the page feels
+     alive without demanding attention. */
+  @keyframes float-y {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  .animate-float {
+    animation: float-y 5s ease-in-out infinite;
+  }
+
+  /* Infinite horizontal marquee for the client trust strip. */
+  @keyframes marquee-x {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .animate-marquee {
+    animation: marquee-x 28s linear infinite;
+  }
+}
