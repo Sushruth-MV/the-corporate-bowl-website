@@ -78,7 +78,7 @@ export function Navbar() {
                 scrolled ? "h-9 w-9" : "h-12 w-12"
               }`}
             />
-            <span className="font-display text-lg font-semibold text-cream-50 hidden sm:block">
+            <span className="font-display text-base sm:text-lg font-semibold text-cream-50 whitespace-nowrap">
               {content.brand.name}
             </span>
           </a>

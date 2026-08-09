@@ -98,9 +98,9 @@ export function Footer() {
       <div className="stamp-rule border-cream-50/15">
         <div className="max-w-6xl mx-auto px-5 sm:px-8 py-5 text-xs text-cream-50/55 flex flex-col sm:flex-row justify-between gap-2">
           <span>
-            © {content.footer.year} {content.brand.name}. All rights reserved.
+            © {content.footer.year} {content.brand.name}, a brand of Selene Infotech Pvt Ltd. All
+            rights reserved.
           </span>
-          <span>Website by your studio name here</span>
         </div>
       </div>
     </footer>
